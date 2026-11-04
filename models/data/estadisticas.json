@@ -1,0 +1,74 @@
+{
+    "ocupacionMensual": {
+        "labels": [
+            "Ene",
+            "Feb",
+            "Mar",
+            "Abr",
+            "May",
+            "Jun",
+            "Jul",
+            "Ago",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dic"
+        ],
+        "valores": [
+            72,
+            78,
+            85,
+            90,
+            64,
+            58,
+            70,
+            74,
+            61,
+            66,
+            80,
+            95
+        ]
+    },
+    "reservasEjemplo": [
+        {
+            "id": "R-1005",
+            "huesped": "Carlos Brenes",
+            "habitacion": "Suite Junior",
+            "llegada": "2026-11-18",
+            "salida": "2026-11-20",
+            "estado": "Confirmada"
+        },
+        {
+            "id": "R-1004",
+            "huesped": "Marta Solís",
+            "habitacion": "Habitación Estándar",
+            "llegada": "2026-11-12",
+            "salida": "2026-11-14",
+            "estado": "Cancelada"
+        },
+        {
+            "id": "R-1003",
+            "huesped": "Familia Rojas",
+            "habitacion": "Habitación Familiar",
+            "llegada": "2026-11-10",
+            "salida": "2026-11-15",
+            "estado": "Confirmada"
+        },
+        {
+            "id": "R-1002",
+            "huesped": "Luis Mora",
+            "habitacion": "Habitación Estándar",
+            "llegada": "2026-11-06",
+            "salida": "2026-11-07",
+            "estado": "Pendiente"
+        },
+        {
+            "id": "R-1001",
+            "huesped": "Ana Vargas",
+            "habitacion": "Suite Junior",
+            "llegada": "2026-11-05",
+            "salida": "2026-11-08",
+            "estado": "Confirmada"
+        }
+    ]
+}

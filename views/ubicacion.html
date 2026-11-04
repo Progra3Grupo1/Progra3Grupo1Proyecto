@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Grupo 1 | Ubicación</title>
+  <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/ubicacion.css" rel="stylesheet">
+</head>
+<!--
+  bg-light: https://getbootstrap.com/docs/5.3/utilities/background/
+-->
+<body class="bg-light" data-page="ubicacion">
+  <header id="app-header"></header>
+
+  <!--
+    container: https://getbootstrap.com/docs/5.3/layout/containers/
+    py-5:      https://getbootstrap.com/docs/5.3/utilities/spacing/
+  -->
+  <main class="container py-5">
+    <!--
+      mb-4: https://getbootstrap.com/docs/5.3/utilities/spacing/
+    -->
+    <h1 class="mb-4">¿Cómo llegar?</h1>
+    <!--
+      row: https://getbootstrap.com/docs/5.3/layout/grid/
+      g-4: https://getbootstrap.com/docs/5.3/layout/gutters/
+    -->
+    <div class="row g-4">
+      <!--
+        col-lg-8: https://getbootstrap.com/docs/5.3/layout/grid/
+      -->
+      <section class="col-lg-8">
+        <!--
+          ratio:      https://getbootstrap.com/docs/5.3/helpers/ratio/
+          ratio-16x9: https://getbootstrap.com/docs/5.3/helpers/ratio/#aspect-ratios
+        -->
+        <div class="ratio ratio-16x9">
+          <iframe title="Mapa de ubicación del Hotel Grupo 1"
+                  src="https://www.google.com/maps?q=Cartago,+Costa+Rica&output=embed"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </section>
+      <!--
+        col-lg-4: https://getbootstrap.com/docs/5.3/layout/grid/
+      -->
+      <aside class="col-lg-4">
+        <!--
+          card:      https://getbootstrap.com/docs/5.3/components/card/
+          card-body: https://getbootstrap.com/docs/5.3/components/card/#body
+          border-0:  https://getbootstrap.com/docs/5.3/utilities/borders/
+          shadow-sm: https://getbootstrap.com/docs/5.3/utilities/shadows/
+        -->
+        <div class="card card-body border-0 shadow-sm">
+          <!--
+            h5: https://getbootstrap.com/docs/5.3/content/typography/#headings
+          -->
+          <h2 class="h5">Dirección</h2>
+          <p>Hotel Grupo 1, 200 m al norte de la Basílica, Cartago, Costa Rica.</p>
+          <h2 class="h5">Desde San José</h2>
+          <!--
+            mb-0: https://getbootstrap.com/docs/5.3/utilities/spacing/
+          -->
+          <p class="mb-0">Tome la ruta 2 hacia el este. En unos 35 minutos llegará a Cartago centro; el hotel está a pocas cuadras de la Basílica.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!--
+    bg-white:   https://getbootstrap.com/docs/5.3/utilities/background/
+    border-top: https://getbootstrap.com/docs/5.3/utilities/borders/
+    mt-5:       https://getbootstrap.com/docs/5.3/utilities/spacing/
+  -->
+  <footer id="app-footer" class="bg-white border-top mt-5"></footer>
+
+  <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/ubicacion.js"></script>
+</body>
+</html>

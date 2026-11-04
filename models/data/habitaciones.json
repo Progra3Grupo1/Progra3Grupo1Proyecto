@@ -1,0 +1,48 @@
+[
+    {
+        "id": "estandar",
+        "nombre": "Habitación Estándar",
+        "descripcion": "Cómoda y luminosa, ideal para viajes de negocios o escapadas cortas.",
+        "precioNoche": 85,
+        "capacidad": 2,
+        "incluye": [
+            "Cama queen",
+            "Wi-Fi",
+            "TV por cable",
+            "Aire acondicionado",
+            "Desayuno"
+        ],
+        "imagen": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=70"
+    },
+    {
+        "id": "suite",
+        "nombre": "Suite Junior",
+        "descripcion": "Amplio espacio con sala de estar y vista panorámica a las montañas.",
+        "precioNoche": 150,
+        "capacidad": 3,
+        "incluye": [
+            "Cama king",
+            "Sala de estar",
+            "Minibar",
+            "Balcón",
+            "Desayuno",
+            "Wi-Fi"
+        ],
+        "imagen": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=70"
+    },
+    {
+        "id": "familiar",
+        "nombre": "Habitación Familiar",
+        "descripcion": "Dos ambientes pensados para toda la familia, con espacio para niños.",
+        "precioNoche": 195,
+        "capacidad": 5,
+        "incluye": [
+            "2 camas queen",
+            "Sofá cama",
+            "Cocineta",
+            "Wi-Fi",
+            "Desayuno"
+        ],
+        "imagen": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=70"
+    }
+]

@@ -1,0 +1,95 @@
+<?php
+require_once __DIR__ . '/shared/AlmacenJson.php';
+require_once __DIR__ . '/Reserva.php';
+require_once __DIR__ . '/Habitacion.php';
+
+class Estadistica
+{
+    public static function f_obtener_resumen()
+    {
+        $v_datos = AlmacenJson::f_leer('estadisticas');
+
+        $v_resumen = array();
+        $v_resumen['ocupacionMensual'] = $v_datos['ocupacionMensual'];
+        $v_resumen['tiposReserva'] = self::f_contar_tipos_reserva($v_datos['reservasEjemplo']);
+        $v_resumen['reservasRecientes'] = self::f_obtener_reservas_recientes($v_datos['reservasEjemplo']);
+
+        return $v_resumen;
+    }
+
+    private static function f_contar_tipos_reserva($v_reservas_ejemplo)
+    {
+        $v_habitaciones = Habitacion::f_obtener_todas();
+        $v_etiquetas = array();
+        $v_valores = array();
+        foreach ($v_habitaciones as $v_habitacion) {
+            $v_etiquetas[] = $v_habitacion['nombre'];
+            $v_valores[] = 0;
+        }
+
+        foreach ($v_reservas_ejemplo as $v_reserva_ejemplo) {
+            for ($v_indice = 0; $v_indice < count($v_etiquetas); $v_indice++) {
+                if ($v_etiquetas[$v_indice] === $v_reserva_ejemplo['habitacion']) {
+                    $v_valores[$v_indice] = $v_valores[$v_indice] + 1;
+                }
+            }
+        }
+
+        $v_reservas_guardadas = Reserva::f_obtener_todas();
+        foreach ($v_reservas_guardadas as $v_reserva) {
+            $v_habitacion = Habitacion::f_buscar_por_id($v_reserva['habitacionId']);
+            if ($v_habitacion === null) {
+                continue;
+            }
+            for ($v_indice = 0; $v_indice < count($v_etiquetas); $v_indice++) {
+                if ($v_etiquetas[$v_indice] === $v_habitacion['nombre']) {
+                    $v_valores[$v_indice] = $v_valores[$v_indice] + 1;
+                }
+            }
+        }
+
+        $v_tipos = array();
+        $v_tipos['labels'] = $v_etiquetas;
+        $v_tipos['valores'] = $v_valores;
+
+        return $v_tipos;
+    }
+
+    private static function f_obtener_reservas_recientes($v_reservas_ejemplo)
+    {
+        $v_reservas_guardadas = Reserva::f_obtener_todas();
+        $v_reservas_invertidas = array_reverse($v_reservas_guardadas);
+
+        $v_lista = array();
+
+        foreach ($v_reservas_invertidas as $v_reserva) {
+            $v_nombre_habitacion = $v_reserva['habitacionId'];
+            $v_habitacion = Habitacion::f_buscar_por_id($v_reserva['habitacionId']);
+            if ($v_habitacion !== null) {
+                $v_nombre_habitacion = $v_habitacion['nombre'];
+            }
+
+            $v_fila = array();
+            $v_fila['id'] = $v_reserva['id'];
+            $v_fila['huesped'] = $v_reserva['nombre'];
+            $v_fila['habitacion'] = $v_nombre_habitacion;
+            $v_fila['llegada'] = $v_reserva['llegada'];
+            $v_fila['salida'] = $v_reserva['salida'];
+            $v_fila['estado'] = $v_reserva['estado'];
+            $v_lista[] = $v_fila;
+        }
+
+        foreach ($v_reservas_ejemplo as $v_reserva_ejemplo) {
+            $v_lista[] = $v_reserva_ejemplo;
+        }
+
+        $v_resultado = array();
+        for ($v_indice = 0; $v_indice < count($v_lista); $v_indice++) {
+            if ($v_indice < 10) {
+                $v_resultado[] = $v_lista[$v_indice];
+            }
+        }
+
+        return $v_resultado;
+    }
+}

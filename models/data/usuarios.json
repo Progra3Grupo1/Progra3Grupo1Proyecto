@@ -1,0 +1,9 @@
+[
+    {
+        "usuario": "admin",
+        "password": "admin",
+        "nombre": "Administrador del hotel",
+        "rol": "admin",
+        "codigo": "ADMIN-OK"
+    }
+]
