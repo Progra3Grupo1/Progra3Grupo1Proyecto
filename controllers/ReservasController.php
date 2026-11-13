@@ -43,8 +43,8 @@ $v_fecha_llegada = f_leer_texto($v_cuerpo, 'llegada');
 $v_fecha_salida = f_leer_texto($v_cuerpo, 'salida');
 
 $v_cantidad_huespedes = 0;
-if (isset($v_cuerpo['huespedes'])) {
-    $v_cantidad_huespedes = (int) $v_cuerpo['huespedes'];
+if (isset($v_cuerpo['huespedes']) && is_int($v_cuerpo['huespedes'])) {
+    $v_cantidad_huespedes = $v_cuerpo['huespedes'];
 }
 
 $v_errores = array();
