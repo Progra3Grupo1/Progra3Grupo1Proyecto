@@ -86,6 +86,7 @@ var v_api = (function () {
 
 document.addEventListener("DOMContentLoaded", function () {
   var v_lista_habitaciones = document.getElementById("lista-habitaciones");
+  var v_tipo_cambio = 450;
 
   v_api.f_obtener_habitaciones().then(function (v_respuesta) {
     if (!v_respuesta.ok) {
@@ -101,7 +102,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "<p>" + v_habitacion.descripcion + "</p>" +
         '<p class="mb-1"><strong>Capacidad:</strong> ' + v_habitacion.capacidad + " personas</p>" +
         '<ul class="small">' + v_incluye + "</ul>" +
-        '<p class="h5 mt-auto">$' + v_habitacion.precioNoche + ' <small class="text-muted">/ noche</small></p>' +
+        '<p class="h5 mt-auto mb-0">$' + v_habitacion.precioNoche + ' <small class="text-muted">/ noche</small></p>' +
+        '<p class="text-muted">₡' + (v_habitacion.precioNoche * v_tipo_cambio).toLocaleString("es-CR") + " / noche</p>" +
         '<a class="btn btn-warning mt-2" href="reservas.html?habitacion=' + v_habitacion.id + '">Reservar</a>' +
         "</div></article></div>";
     }).join("");
