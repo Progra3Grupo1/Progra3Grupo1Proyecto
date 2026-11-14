@@ -1,0 +1,45 @@
+/* Dashboard Moderno*/
+
+body[data-page="dashboard"] {
+    background-color: #f3f6fb;
+    color: #172b4d;
+    font-family: Arial, sans-serif;
+}
+/* TITULO PRINCIPAL */
+
+body[data-page="dashboard"] main h1 {
+    color: #104f19;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+/* TARJETAS */
+
+body[data-page="dashboard"] .card {
+    border: none;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(16, 41, 79, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body[data-page="dashboard"] .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(94, 33, 199, 0.13);
+}
+
+/* TABLAS */
+
+body[data-page="dashboard"] .table thead th {
+    background-color: #eaf0f8;
+    color: #10294f;
+    font-weight: 700;
+    border: none;
+}
+
+/* Espacio */
+
+body[data-page="dashboard"] main {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
