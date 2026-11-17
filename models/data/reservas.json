@@ -10,5 +10,17 @@
         "llegada": "2026-10-26",
         "salida": "2026-10-27",
         "huespedes": 1
+    },
+    {
+        "id": "R-1007",
+        "estado": "Pendiente",
+        "creada": "2026-11-17T02:34:13+01:00",
+        "nombre": "Manuel Hernandez Mora",
+        "correo": "manuetcrs@gmail.com",
+        "telefono": "61979601",
+        "habitacionId": "estandar",
+        "llegada": "2026-11-17",
+        "salida": "2026-11-19",
+        "huespedes": 2
     }
 ]
