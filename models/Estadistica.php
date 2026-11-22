@@ -29,7 +29,9 @@ private static function f_contar_tipos_reserva($v_reservas_ejemplo)
 
     $v_etiquetas = array();
     $v_valores = array();
-
+    
+// Recorre todas las habitaciones del hotel.
+// Guarda el nombre y comienza el contador de reservas en cero.
     foreach ($v_habitaciones as $v_habitacion) {
         $v_etiquetas[] = $v_habitacion['nombre'];
         $v_valores[] = 0;
