@@ -1,105 +1,248 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Hotel Grupo 1 | Inicio</title>
+
+  <!-- Bootstrap -->
   <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
   <link href="assets/css/index.css" rel="stylesheet">
 </head>
-<!--
-  bg-light: https://getbootstrap.com/docs/5.3/utilities/background/
--->
+
 <body class="bg-light" data-page="home">
+
+  <!-- Menu -->
   <header id="app-header"></header>
 
   <main>
-    <!--
-      card:       https://getbootstrap.com/docs/5.3/components/card/
-      bg-dark:    https://getbootstrap.com/docs/5.3/utilities/background/
-      text-white: https://getbootstrap.com/docs/5.3/utilities/colors/
-      rounded-0:  https://getbootstrap.com/docs/5.3/utilities/borders/#radius
-      border-0:   https://getbootstrap.com/docs/5.3/utilities/borders/
-    -->
+
+    <!-- Imagen principal -->
     <section class="card bg-dark text-white rounded-0 border-0">
-      <!--
-        card-img: https://getbootstrap.com/docs/5.3/components/card/#image-overlays
-      -->
-      <img class="card-img rounded-0" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=70" alt="Hotel con piscina al atardecer">
-      <!--
-        card-img-overlay:       https://getbootstrap.com/docs/5.3/components/card/#image-overlays
-        d-flex:                 https://getbootstrap.com/docs/5.3/utilities/flex/
-        flex-column:            https://getbootstrap.com/docs/5.3/utilities/flex/#direction
-        justify-content-center: https://getbootstrap.com/docs/5.3/utilities/flex/#justify-content
-        align-items-center:     https://getbootstrap.com/docs/5.3/utilities/flex/#align-items
-        text-center:            https://getbootstrap.com/docs/5.3/utilities/text/#text-alignment
-        bg-opacity-50:          https://getbootstrap.com/docs/5.3/utilities/background/#opacity
-      -->
-      <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center text-center bg-dark bg-opacity-50">
-        <!--
-          display-4: https://getbootstrap.com/docs/5.3/content/typography/#display-headings
-          fw-bold:   https://getbootstrap.com/docs/5.3/utilities/text/#font-weight-and-italics
-        -->
-        <h1 class="display-4 fw-bold">Bienvenido al Hotel</h1>
-        <!--
-          lead: https://getbootstrap.com/docs/5.3/content/typography/#lead
-          mb-4: https://getbootstrap.com/docs/5.3/utilities/spacing/
-        -->
-        <p class="lead mb-4">Descanso, naturaleza y buen servicio en el corazón de Costa Rica.</p>
-        <div>
-          <!--
-            btn:         https://getbootstrap.com/docs/5.3/components/buttons/
-            btn-warning: https://getbootstrap.com/docs/5.3/components/buttons/
-            btn-lg:      https://getbootstrap.com/docs/5.3/components/buttons/#sizes
-            me-2:        https://getbootstrap.com/docs/5.3/utilities/spacing/
-          -->
-          <a class="btn btn-warning btn-lg me-2" href="reservas.html">Reservar ahora</a>
-          <!--
-            btn-outline-light: https://getbootstrap.com/docs/5.3/components/buttons/#outline-buttons
-          -->
-          <a class="btn btn-outline-light btn-lg" href="habitaciones.html">Ver habitaciones</a>
+
+      <img
+        class="card-img rounded-0"
+        src="assets/img/entrada_hotel.jpg"
+        alt="Hotel con piscina rodeado de naturaleza">
+
+      <!-- Texto sobre la imagen -->
+      <div
+        class="card-img-overlay d-flex flex-column justify-content-center bg-dark bg-opacity-50">
+
+        <div class="container">
+
+          <h1 class="display-4 fw-bold">
+            Bienvenido a Hotel Grupo 1
+          </h1>
+
+          <!-- Linea amarilla -->
+          <div
+            class="border-bottom border-warning border-3 mb-3"
+            style="width: 70px;">
+          </div>
+
+          <p class="lead mb-4">
+            Descanso, naturaleza y comodidad en un solo lugar.
+          </p>
+
+          <!-- Accesos directos -->
+          <div>
+
+            <a
+              class="btn btn-warning btn-lg me-2"
+              href="reservas.html">
+              Reservar ahora
+            </a>
+
+            <a
+              class="btn btn-outline-light btn-lg"
+              href="habitaciones.html">
+              Ver habitaciones
+            </a>
+
+          </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <!--
-      container: https://getbootstrap.com/docs/5.3/layout/containers/
-      py-5:      https://getbootstrap.com/docs/5.3/utilities/spacing/
-    -->
+
+    <!-- Sobre nosotros -->
     <section class="container py-5">
-      <!--
-        row: https://getbootstrap.com/docs/5.3/layout/grid/
-        g-4: https://getbootstrap.com/docs/5.3/layout/gutters/
-      -->
+
       <div class="row align-items-center g-4">
-        <!--
-          col-md-6: https://getbootstrap.com/docs/5.3/layout/grid/
-        -->
+
+        <!-- Texto -->
         <div class="col-md-6">
-          <h2>Sobre nosotros</h2>
-          <p>El Hotel Grupo 1 es un hotel ficticio creado como proyecto final del curso Programación 3. Ofrece habitaciones cómodas, restaurante, spa y tours para que su estadía sea inolvidable.</p>
-          <a href="servicios.html">Conozca nuestros servicios &rarr;</a>
+
+          <h2 class="fw-bold mb-2">
+            Sobre nosotros
+          </h2>
+
+          <!-- Linea amarilla -->
+          <div
+            class="border-bottom border-warning border-3 mb-4"
+            style="width: 70px;">
+          </div>
+
+          <p class="fs-6">
+            Somos un hotel pensado para brindar una experiencia
+            de descanso en un ambiente cómodo, acogedor y rodeado
+            de naturaleza.
+          </p>
+
+          <p class="fs-6">
+            Nuestro objetivo es ofrecer espacios agradables y una
+            atención cercana para que cada estadía sea una experiencia
+            especial.
+          </p>
+
         </div>
+
+
+        <!-- Imagen -->
         <div class="col-md-6">
-          <!--
-            img-fluid: https://getbootstrap.com/docs/5.3/content/images/#responsive-images
-            rounded:   https://getbootstrap.com/docs/5.3/utilities/borders/#radius
-            shadow-sm: https://getbootstrap.com/docs/5.3/utilities/shadows/
-          -->
-          <img class="img-fluid rounded shadow-sm" src="https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&w=800&q=70" alt="Edificio del hotel y piscina">
+
+          <img
+            class="img-fluid rounded shadow-sm imagen-nosotros"
+            src="assets/img/nosotros.jpg"
+            alt="Habitación del hotel">
+
         </div>
+
       </div>
+
     </section>
+
+
+    <!-- Nuestra esencia -->
+    <section class="bg-secondary bg-opacity-10 py-5">
+
+      <div class="container">
+
+        <h2 class="text-center fw-bold">
+          Nuestra esencia
+        </h2>
+
+        <!-- Linea amarilla centrada -->
+        <div
+          class="border-bottom border-warning border-3 mx-auto mb-5"
+          style="width: 70px;">
+        </div>
+
+
+        <div class="row g-4">
+
+          <!-- Comodidad -->
+          <div class="col-md-4">
+
+            <article
+              class="bg-white p-4 rounded shadow-sm h-100 d-flex align-items-center">
+
+              <div
+                class="border border-warning border-2 bg-white p-3 rounded me-3 fs-4">
+                🛏
+              </div>
+
+              <div>
+
+                <h3 class="h5 fw-bold">
+                  Comodidad
+                </h3>
+
+                <p class="mb-0">
+                  Espacios diseñados para tu descanso y bienestar.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- Naturaleza -->
+          <div class="col-md-4">
+
+            <article
+              class="bg-white p-4 rounded shadow-sm h-100 d-flex align-items-center">
+
+              <div
+                class="border border-warning border-2 bg-white p-3 rounded me-3 fs-4">
+                🌿
+              </div>
+
+              <div>
+
+                <h3 class="h5 fw-bold">
+                  Naturaleza
+                </h3>
+
+                <p class="mb-0">
+                  Un entorno rodeado de tranquilidad y paisajes naturales.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- Atencion -->
+          <div class="col-md-4">
+
+            <article
+              class="bg-white p-4 rounded shadow-sm h-100 d-flex align-items-center">
+
+              <div
+                class="border border-warning border-2 bg-white p-3 rounded me-3 fs-4">
+                👥
+              </div>
+
+              <div>
+
+                <h3 class="h5 fw-bold">
+                  Atención
+                </h3>
+
+                <p class="mb-0">
+                  Un servicio cercano y cordial durante toda tu estadía.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
-  <!--
-    bg-white:   https://getbootstrap.com/docs/5.3/utilities/background/
-    border-top: https://getbootstrap.com/docs/5.3/utilities/borders/
-    mt-5:       https://getbootstrap.com/docs/5.3/utilities/spacing/
-  -->
-  <footer id="app-footer" class="bg-white border-top mt-5"></footer>
 
+  <!-- Pie de pagina -->
+  <footer
+    id="app-footer"
+    class="bg-dark text-white">
+  </footer>
+
+
+  <!-- JavaScript -->
   <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
+
   <script src="assets/js/index.js"></script>
+
 </body>
+
 </html>
