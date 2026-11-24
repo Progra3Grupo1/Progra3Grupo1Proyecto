@@ -16,13 +16,13 @@ var v_tiempo_espera_milisegundos = 8000;
   }
 
   function f_dibujar_menu(v_pagina_actual) {
-
-    var v_elementos_menu = v_enlaces.map(function (v_enlace) {
-    return '<a class="menu-item ' +
-      (v_enlace.pagina === v_pagina_actual ? "activo" : "") +
-      '" href="' + v_enlace.ruta + '">' +
-      '<span>' + v_enlace.texto + '</span></a>';
-  }).join("");
+    var v_elementos_menu = "";
+    for (var v_indice = 0; v_indice < v_enlaces.length; v_indice++) {
+      var v_enlace = v_enlaces[v_indice];
+      v_elementos_menu += '<a class="menu-item ' +
+        (v_enlace.pagina === v_pagina_actual ? "activo" : "") +
+        '" href="' + v_enlace.ruta + '"><span>' + v_enlace.texto + '</span></a>';
+    }
 
   var v_acceso = f_hay_sesion()
     ? '<a class="menu-item ' +
