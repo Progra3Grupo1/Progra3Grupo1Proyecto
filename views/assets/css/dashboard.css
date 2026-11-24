@@ -1,0 +1,297 @@
+/* Dashboard Moderno*/
+
+body[data-page="dashboard"] {
+    background-color: #f3f6fb;
+    color: #172b4d;
+    font-family: Arial, sans-serif;
+}
+/* TITULO PRINCIPAL */
+
+body[data-page="dashboard"] main h1 {
+    color: #104f19;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+/* TARJETAS */
+
+body[data-page="dashboard"] .card {
+    border: none;
+    border-radius: 16px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(16, 41, 79, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body[data-page="dashboard"] .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(94, 33, 199, 0.13);
+}
+
+/* TABLAS */
+
+body[data-page="dashboard"] .table thead th {
+    background-color: #eaf0f8;
+    color: #10294f;
+    font-weight: 700;
+    border: none;
+}
+
+/* Espacio */
+
+body[data-page="dashboard"] main {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* CALENDARIO */
+
+body[data-page="dashboard"] #calendario {
+    background-color: #e2eef3;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+
+.sidebar-hotel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    background: linear-gradient(180deg, #071c38, #102f55);
+    color: white;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.12);
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding: 28px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar-logo h2 {
+    color: white;
+    font-size: 21px;
+}
+
+.sidebar-menu {
+    padding: 20px 12px;
+    flex: 1;
+}
+
+.menu-item {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+}
+
+.menu-item:hover {
+    background-color: rgba(255,255,255,0.12);
+    color: #e8b64e;
+}
+
+.menu-item.activo {
+    background: #e8b64e;
+    color: #10233e;
+    font-weight: bold;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    text-align: center;
+    color: #9eafc5;
+}
+
+
+/* CORRECCION DEL MENU LATERAL */
+
+body[data-page="dashboard"] #app-header .sidebar-hotel {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 245px !important;
+    height: 100vh !important;
+    background: #071c38 !important;
+    color: white !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 9999 !important;
+}
+
+body[data-page="dashboard"] #app-header .sidebar-logo h2 {
+    color: white !important;
+}
+
+body[data-page="dashboard"] #app-header .menu-item {
+    display: block !important;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 14px 16px !important;
+    margin-bottom: 8px !important;
+}
+
+body[data-page="dashboard"] #app-header .menu-item.activo {
+    background: #e8b64e !important;
+    color: #10233e !important;
+}
+
+body[data-page="dashboard"] #app-header .estrellas {
+    color: #e8b64e !important;
+}
+
+body[data-page="dashboard"] main.container {
+    margin-left: 245px !important;
+    max-width: calc(100% - 245px) !important;
+}
+
+
+
+/* AJUSTE DEL CONTENIDO PRINCIPAL */
+
+body[data-page="dashboard"] main.container {
+    width: calc(100% - 245px) !important;
+    max-width: none !important;
+    margin-left: 245px !important;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+}
+
+body[data-page="dashboard"] main .row {
+    width: 100%;
+}
+
+body[data-page="dashboard"] {
+    overflow-x: hidden;
+}
+
+body[data-page="dashboard"] canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    body[data-page="dashboard"] main.container {
+        width: calc(100% - 180px) !important;
+        margin-left: 180px !important;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* INICIO DE TARJETAS KPI DEL HOTEL*/
+
+.kpi-card {
+    border-radius: 15px !important;
+    border: 1px solid #e8edf4 !important;
+    min-height: 165px;
+    transition: all .25s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(16,41,79,.12);
+}
+
+.kpi-card .card-body {
+    padding: 20px;
+}
+
+.kpi-icon {
+    color: #c99a36;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.kpi-card h3 {
+    color: #10294f;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.kpi-card p {
+    color: #10294f;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.kpi-card small {
+    color: #8794a7;
+}
+
+.kpi-principal {
+    background: #102d50 !important;
+}
+
+.kpi-principal h3,
+.kpi-principal p {
+    color: white !important;
+}
+
+.kpi-principal small {
+    color: #d1dceb;
+}
+    /* FIN DE TARJETAS KPI DEL HOTEL*/
+
+
+
+/* Inicio AJUSTE DE TARJETAS DE LLEGADAS Y SALIDAS */
+
+#indicadores-movimiento .kpi-card {
+    min-height: 165px;
+    height: 100%;
+}
+
+#indicadores-movimiento .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* Fin AJUSTE DE TARJETAS DE LLEGADAS Y SALIDAS */
+
+
+/* MEJORA VISUAL DE LOS GRAFICOS */
+body[data-page="dashboard"] #grafico-ocupacion,
+body[data-page="dashboard"] #grafico-tipos {
+    max-width: 100%;
+}
+
+body[data-page="dashboard"] #grafico-ocupacion,
+body[data-page="dashboard"] #grafico-tipos {
+    display: block;
+}
+
+
+/* Inicio COLORES DE ESTADOS DE RESERVAS */
+
+.estado-reserva {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.estado-reserva.confirmada {
+    background-color: #d8f3e3;
+    color: #167345;
+}
+
+.estado-reserva.pendiente {
+    background-color: #fff0cc;
+    color: #946200;
+}
+
+.estado-reserva.cancelada {
+    background-color: #fde0e0;
+    color: #b42318;
+}
+/* Fin COLORES DE ESTADOS DE RESERVAS */
