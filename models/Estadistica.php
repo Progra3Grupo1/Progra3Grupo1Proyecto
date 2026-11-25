@@ -5,52 +5,59 @@ require_once __DIR__ . '/Habitacion.php';
 
 class Estadistica
 {
-    public static function f_obtener_resumen()
-{
-    $v_datos = AlmacenJson::f_leer('estadisticas');
+        public static function f_obtener_resumen()
+    {
+        $v_datos = AlmacenJson::f_leer('estadisticas');
 
-    $v_resumen = array();
-    $v_resumen['ocupacionMensual'] = $v_datos['ocupacionMensual'];
-    
-    $v_resumen['tiposReserva'] = self::f_contar_tipos_reserva(
-    $v_datos['reservasEjemplo']
-);
-    $v_resumen['reservasRecientes'] = self::f_obtener_reservas_recientes(
-    $v_datos['reservasEjemplo']
-);
+        $v_resumen = array();
 
-    return $v_resumen;
+        $v_resumen['ocupacionMensual'] = $v_datos['ocupacionMensual'];  // Guarda informaciom mensual
+        
+        $v_resumen['tiposReserva'] = self::f_contar_tipos_reserva(
+
+        $v_datos['reservasEjemplo']
+    );
+
+        $v_resumen['reservasRecientes'] = self::f_obtener_reservas_recientes(
+            
+        $v_datos['reservasEjemplo']
+    );
+
+        return $v_resumen;  // Devuelve la informacion a lo anterior
 }
+    //////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-private static function f_contar_tipos_reserva($v_reservas_ejemplo)
-{
-    $v_habitaciones = Habitacion::f_obtener_todas();
-    $v_reservas = Reserva::f_obtener_todas();
-
-    $v_etiquetas = array();
-    $v_valores = array();
+    private static function f_contar_tipos_reserva($v_reservas_ejemplo) // Utilizar dentro de una clase
+    {
+        $v_habitaciones = Habitacion::f_obtener_todas();
+        $v_reservas = Reserva::f_obtener_todas();
     
-// Recorre todas las habitaciones del hotel.
-// Guarda el nombre y comienza el contador de reservas en cero.
-    foreach ($v_habitaciones as $v_habitacion) {
-        $v_etiquetas[] = $v_habitacion['nombre'];
-        $v_valores[] = 0;
-    }
+        $v_etiquetas = array();    //Puede almacenar nombres
+        $v_valores = array();        //Puede almacenar cantidades
 
-    // Contar reservas de ejemplo
-    foreach ($v_reservas_ejemplo as $v_reserva) {
-        if (strtolower($v_reserva['estado']) === 'cancelada') {
-            continue;
+        foreach ($v_habitaciones as $v_habitacion) {
+            $v_etiquetas[] = $v_habitacion['nombre'];
+            $v_valores[] = 0;
         }
 
-        for ($i = 0; $i < count($v_etiquetas); $i++) {
-            if ($v_etiquetas[$i] === $v_reserva['habitacion']) {
-                $v_valores[$i]++;
+        // Contar reservas de ejemplo
+
+        foreach ($v_reservas_ejemplo as $v_reserva) {
+            if (strtolower($v_reserva['estado']) === 'cancelada') {
+                continue;
+            }
+
+            for ($i = 0; $i < count($v_etiquetas); $i++) {
+                if ($v_etiquetas[$i] === $v_reserva['habitacion']) {
+                    $v_valores[$i]++;
+                }
             }
         }
-    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     // Contar reservas guardadas
+    
     foreach ($v_reservas as $v_reserva) {
         if (strtolower($v_reserva['estado']) === 'cancelada') {
             continue;

@@ -1,93 +1,248 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Hotel Grupo 1 | Inicio</title>
+
+  <!-- Bootstrap -->
   <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
   <link href="assets/css/index.css" rel="stylesheet">
 </head>
 
-<body data-page="reservas">
-<a class="saltar-contenido" href="#contenido">Saltar al formulario</a>
+<body class="bg-light" data-page="home">
+
+  <!-- Menu -->
   <header id="app-header"></header>
 
-  <main id="contenido" class="container reservas-contenido">
-    <div class="reservas-introduccion">
-      <p class="reservas-etiqueta">Hotel grupo 1</p>
-      <h1>Reserve su estadia</h1>
-      <p>Complete sus datos para registrar una solicitud de reserva</p>
-    </div>
-    
-    <div class="row g-4 align-items-start">
-      <div class="col-lg-8">
-        <!-- Los identificadores se conservan para reservas.js. -->
-        <!-- Sin novalidate, el navegador también valida los campos obligatorios. -->
-        <form id="form-reserva" class="reserva-tarjeta" aria-label="Solicitud de reserva" aria-describedby="campos-obligatorios">
-          <p id="campos-obligatorios" class="reserva-ayuda">Todos los campos son obligatorios.</p>
+  <main>
 
-          <fieldset class="reserva-seccion">
-            <legend>Datos personales</legend>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label" for="nombre">Nombre completo</label>
-                <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="name" minlength="3" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="correo">Correo electrónico</label>
-                <input class="form-control" id="correo" name="correo" type="email" autocomplete="email" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="telefono">Teléfono</label>
-                <input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="numeric" minlength="8" maxlength="8" pattern="[0-9]{8}" aria-describedby="ayuda-telefono" required>
-                <p id="ayuda-telefono" class="form-text">Ingrese 8 dígitos, sin espacios ni guiones.</p>
-              </div>
-            </div>
-          </fieldset>
+    <!-- Imagen principal -->
+    <section class="card bg-dark text-white rounded-0 border-0">
 
-          <fieldset class="reserva-seccion">
-            <legend>Datos de la estadía</legend>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label" for="habitacion">Habitación</label>
-                <select class="form-select" id="habitacion" name="habitacionId" required>
-                  <option value="">Seleccione una habitación</option>
-                </select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="llegada">Llegada</label>
-                <input class="form-control" id="llegada" name="llegada" type="date" aria-describedby="ayuda-fechas" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="salida">Salida</label>
-                <input class="form-control" id="salida" name="salida" type="date" aria-describedby="ayuda-fechas" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="huespedes">Huéspedes</label>
-                <input class="form-control" id="huespedes" name="huespedes" type="number" min="1" max="5" step="1" value="1" aria-describedby="ayuda-huespedes" required>
-              </div>
-              <div class="col-12">
-                <p id="ayuda-fechas" class="form-text">La llegada puede ser desde hoy. La salida debe ser posterior a la llegada.</p>
-                <p id="ayuda-huespedes" class="form-text">Capacidad máxima: Estándar, 2 personas; Suite Junior, 3; Familiar, 5.</p>
-              </div>
-            </div>
-          </fieldset>
+      <img
+        class="card-img rounded-0"
+        src="assets/img/entrada_hotel.jpg"
+        alt="Hotel con piscina rodeado de naturaleza">
 
-          <div class="reserva-acciones">
-            <p class="reserva-ayuda">Su solicitud se registrará con estado pendiente.</p>
-            <button class="btn btn-warning reserva-boton" type="submit">Enviar solicitud de reserva</button>
+      <!-- Texto sobre la imagen -->
+      <div
+        class="card-img-overlay d-flex flex-column justify-content-center bg-dark bg-opacity-50">
+
+        <div class="container">
+
+          <h1 class="display-4 fw-bold">
+            Bienvenido a Hotel Grupo 1
+          </h1>
+
+          <!-- Linea amarilla -->
+          <div
+            class="border-bottom border-warning border-3 mb-3"
+            style="width: 70px;">
           </div>
-        </form>
-        <div id="mensaje-reserva" class="mt-3" role="status" aria-live="polite" aria-atomic="true"></div>
+
+          <p class="lead mb-4">
+            Descanso, naturaleza y comodidad en un solo lugar.
+          </p>
+
+          <!-- Accesos directos -->
+          <div>
+
+            <a
+              class="btn btn-warning btn-lg me-2"
+              href="reservas.html">
+              Reservar ahora
+            </a>
+
+            <a
+              class="btn btn-outline-light btn-lg"
+              href="habitaciones.html">
+              Ver habitaciones
+            </a>
+
+          </div>
+
+        </div>
+
       </div>
 
-   
+    </section>
+
+
+    <!-- Sobre nosotros -->
+    <section class="container py-5">
+
+      <div class="row align-items-center g-4">
+
+        <!-- Texto -->
+        <div class="col-md-6">
+
+          <h2 class="fw-bold mb-2">
+            Sobre nosotros
+          </h2>
+
+          <!-- Linea amarilla -->
+          <div
+            class="border-bottom border-warning border-3 mb-4"
+            style="width: 70px;">
+          </div>
+
+          <p class="fs-6">
+            Somos un hotel pensado para brindar una experiencia
+            de descanso en un ambiente cómodo, acogedor y rodeado
+            de naturaleza.
+          </p>
+
+          <p class="fs-6">
+            Nuestro objetivo es ofrecer espacios agradables y una
+            atención cercana para que cada estadía sea una experiencia
+            especial.
+          </p>
+
+        </div>
+
+
+        <!-- Imagen -->
+        <div class="col-md-6">
+
+          <img
+            class="img-fluid rounded shadow-sm imagen-nosotros"
+            src="assets/img/nosotros.jpg"
+            alt="Habitación del hotel">
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Nuestra esencia -->
+    <section class="bg-secondary bg-opacity-10 py-5">
+
+      <div class="container">
+
+        <h2 class="text-center fw-bold">
+          Nuestra esencia
+        </h2>
+
+        <!-- Linea amarilla centrada -->
+        <div
+          class="border-bottom border-warning border-3 mx-auto mb-5"
+          style="width: 70px;">
+        </div>
+
+
+        <div class="row g-4">
+
+          <!-- Comodidad -->
+          <div class="col-md-4">
+
+            <article
+              class="bg-white p-4 rounded shadow-sm h-100 d-flex align-items-center">
+
+              <div
+                class="border border-warning border-2 bg-white p-3 rounded me-3 fs-4">
+                🛏
+              </div>
+
+              <div>
+
+                <h3 class="h5 fw-bold">
+                  Comodidad
+                </h3>
+
+                <p class="mb-0">
+                  Espacios diseñados para tu descanso y bienestar.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- Naturaleza -->
+          <div class="col-md-4">
+
+            <article
+              class="bg-white p-4 rounded shadow-sm h-100 d-flex align-items-center">
+
+              <div
+                class="border border-warning border-2 bg-white p-3 rounded me-3 fs-4">
+                🌿
+              </div>
+
+              <div>
+
+                <h3 class="h5 fw-bold">
+                  Naturaleza
+                </h3>
+
+                <p class="mb-0">
+                  Un entorno rodeado de tranquilidad y paisajes naturales.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- Atencion -->
+          <div class="col-md-4">
+
+            <article
+              class="bg-white p-4 rounded shadow-sm h-100 d-flex align-items-center">
+
+              <div
+                class="border border-warning border-2 bg-white p-3 rounded me-3 fs-4">
+                👥
+              </div>
+
+              <div>
+
+                <h3 class="h5 fw-bold">
+                  Atención
+                </h3>
+
+                <p class="mb-0">
+                  Un servicio cercano y cordial durante toda tu estadía.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
-  
-  <footer id="app-footer" class="bg-white border-top mt-5"></footer>
 
+  <!-- Pie de pagina -->
+  <footer
+    id="app-footer"
+    class="bg-dark text-white">
+  </footer>
+
+
+  <!-- JavaScript -->
   <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
+
   <script src="assets/js/index.js"></script>
+
 </body>
+
 </html>

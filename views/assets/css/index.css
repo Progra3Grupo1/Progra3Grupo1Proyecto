@@ -1,1 +1,9 @@
-.card-img { height: 480px; object-fit: cover; }
+.card-img {
+    height: 480px;
+    object-fit: cover;
+}
+
+.imagen-nosotros {
+    height: 300px;
+    object-fit: cover;
+}
