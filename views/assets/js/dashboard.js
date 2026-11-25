@@ -224,6 +224,7 @@ document.getElementById("indicador-ocupacion").textContent =
 
 
      //funsion de graficos inicio
+     
     new Chart(document.getElementById("grafico-ocupacion"), {
       type: "line",
       data: {
