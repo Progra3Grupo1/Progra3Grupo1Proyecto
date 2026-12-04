@@ -16,10 +16,11 @@ var v_tiempo_espera_milisegundos = 8000;
   }
 
   function f_dibujar_menu(v_pagina_actual) {
-    var v_elementos_menu = v_enlaces.map(function (v_enlace) {
-      return '<li class="nav-item"><a class="nav-link' + (v_enlace.pagina === v_pagina_actual ? " active" : "") +
-        '" href="' + v_enlace.ruta + '">' + v_enlace.texto + "</a></li>";
-    }).join("");
+    var v_elementos_menu = "";
+    for (var v_indice = 0; v_indice < v_enlaces.length; v_indice++) {
+      v_elementos_menu += '<li class="nav-item"><a class="nav-link' + (v_enlaces[v_indice].pagina === v_pagina_actual ? " active" : "") +
+        '" href="' + v_enlaces[v_indice].ruta + '">' + v_enlaces[v_indice].texto + "</a></li>";
+    }
 
     var v_acceso = f_hay_sesion()
       ? '<li class="nav-item"><a class="nav-link' + (v_pagina_actual === "dashboard" ? " active" : "") + '" href="dashboard.html">Dashboard</a></li>' +
@@ -95,7 +96,12 @@ document.addEventListener("DOMContentLoaded", function () {
   var v_campo_llegada = document.getElementById("llegada");
   var v_campo_salida = document.getElementById("salida");
   var v_campo_huespedes = document.getElementById("huespedes");
-  var v_fecha_hoy = new Date().toISOString().split("T")[0];
+  var v_boton_enviar = v_formulario.querySelector('button[type="submit"]');
+  var v_hoy = new Date();
+  var v_anio = v_hoy.getFullYear();
+  var v_mes = String(v_hoy.getMonth() + 1).padStart(2, "0");
+  var v_dia = String(v_hoy.getDate()).padStart(2, "0");
+  var v_fecha_hoy = v_anio + "-" + v_mes + "-" + v_dia;
 
   v_campo_llegada.min = v_fecha_hoy;
   v_campo_salida.min = v_fecha_hoy;
@@ -136,6 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    v_boton_enviar.disabled = true;
     v_mensaje.innerHTML = '<div class="alert alert-info">Enviando reserva…</div>';
     v_api.f_crear_reserva({
       nombre: v_campo_nombre.value.trim(),
@@ -146,6 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
       salida: v_campo_salida.value,
       huespedes: Number(v_campo_huespedes.value)
     }).then(function (v_respuesta) {
+      v_boton_enviar.disabled = false;
       if (v_respuesta.ok) {
         v_mensaje.innerHTML = '<div class="alert alert-success">¡Reserva registrada! Código: <strong>' + v_respuesta.data.id + "</strong></div>";
         v_formulario.reset();
