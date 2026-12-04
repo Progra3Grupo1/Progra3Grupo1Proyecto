@@ -12,7 +12,12 @@
             "Aire acondicionado",
             "Desayuno"
         ],
-        "imagen": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=70"
+        "imagen": "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=70",
+        "galeria": [
+            "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=70",
+            "https://images.unsplash.com/photo-1631049421450-348ccd7f8949?auto=format&fit=crop&w=800&q=70",
+            "https://images.unsplash.com/photo-1702255489644-392758161f1f?auto=format&fit=crop&w=800&q=70"
+        ]
     },
     {
         "id": "suite",
@@ -28,7 +33,12 @@
             "Desayuno",
             "Wi-Fi"
         ],
-        "imagen": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=70"
+        "imagen": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=70",
+        "galeria": [
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=70",
+            "https://images.unsplash.com/photo-1552858725-2758b5fb1286?auto=format&fit=crop&w=800&q=70",
+            "https://images.unsplash.com/photo-1444201983204-c43cbd584d93?auto=format&fit=crop&w=800&q=70"
+        ]
     },
     {
         "id": "familiar",
@@ -43,6 +53,11 @@
             "Wi-Fi",
             "Desayuno"
         ],
-        "imagen": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=70"
+        "imagen": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=70",
+        "galeria": [
+            "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=70",
+            "https://images.unsplash.com/photo-1680210851458-b7dc5685e06e?auto=format&fit=crop&w=800&q=70",
+            "https://images.unsplash.com/photo-1520277739336-7bf67edfa768?auto=format&fit=crop&w=800&q=70"
+        ]
     }
 ]
