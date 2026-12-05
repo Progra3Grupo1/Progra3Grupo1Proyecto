@@ -226,7 +226,6 @@ body[data-page="dashboard"] canvas {
 
 .kpi-principal {
   background: #102d50 !important;
-  border: 3px solid #dc3545 !important;
 }
 
 .kpi-principal h3,
@@ -290,7 +289,6 @@ body[data-page="dashboard"] #grafico-tipos {
 }
 /* Fin COLORES DE ESTADOS DE RESERVAS */
 
-
 /*Inicio del fondo de la pantalla de varios tonos de colores*/
 
 body.bg-light[data-page="dashboard"] {
@@ -307,3 +305,98 @@ body.bg-light[data-page="dashboard"] {
   min-height: 100vh;
 }
 /*fin del fondo de la pantalla de varios tonos de colores*/
+
+/* Diseño de tarjetas KPI */
+
+.kpi-card {
+  border-radius: 18px !important;
+  box-shadow: 0 8px 20px rgba(16, 45, 80, 0.18);
+  transition: all 0.3s ease;
+}
+
+/* Tipos de habitación */
+
+.kpi-card.kpi-principal {
+  background: linear-gradient(135deg, #102d50, #24618d, #d4af37) !important;
+  border: 2px solid #d4af37 !important;
+}
+
+/* Reservas recientes */
+
+#indicadores-hotel article:nth-child(2) .kpi-card {
+  background: linear-gradient(135deg, #ffffff, #a6d3f5) !important;
+  border: 1px solid #6499c5 !important;
+}
+
+/* Reservas pendientes */
+
+#indicadores-hotel article:nth-child(3) .kpi-card {
+  background: linear-gradient(135deg, #ffffff, #f4d28b) !important;
+  border: 1px solid #d4af37 !important;
+}
+
+/* Ocupación promedio */
+
+#indicadores-hotel article:nth-child(4) .kpi-card {
+  background: linear-gradient(135deg, #ffffff, #9fc9eb) !important;
+  border: 1px solid #6499c5 !important;
+}
+
+/* Próximas llegadas */
+
+#indicadores-movimiento article:nth-child(1) .kpi-card {
+  background: linear-gradient(135deg, #ffffff, #a6d3f5) !important;
+  border: 1px solid #6499c5 !important;
+}
+
+/* Salidas de hoy */
+
+#indicadores-movimiento article:nth-child(2) .kpi-card {
+  background: linear-gradient(135deg, #ffffff, #f4d28b) !important;
+  border: 1px solid #d4af37 !important;
+}
+
+/* Efecto al pasar el cursor */
+.kpi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(16, 45, 80, 0.25);
+}
+
+/* Ondas decorativas de tarjetas KPI */
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  bottom: -45px;
+  right: -35px;
+  width: 180px;
+  height: 110px;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.45));
+  border-radius: 70% 0 0 0;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+.kpi-card::after {
+  content: "";
+  position: absolute;
+  bottom: -55px;
+  right: -30px;
+  width: 180px;
+  height: 100px;
+  background: linear-gradient(135deg, #fff4cc, #e5bd65, #b8862b);
+  border-top: 2px solid #ffe6a0;
+  border-radius: 70% 0 0 0;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+.kpi-card .card-body {
+  position: relative;
+  z-index: 1;
+}
