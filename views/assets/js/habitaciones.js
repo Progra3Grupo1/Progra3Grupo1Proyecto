@@ -85,6 +85,35 @@ var v_api = (function () {
   };
 })();
 
+// Crea la galería de fotos de una habitación (carrusel de Bootstrap)
+function f_crear_galeria(v_habitacion) {
+  var v_fotos = v_habitacion.galeria && v_habitacion.galeria.length > 0 ? v_habitacion.galeria : [v_habitacion.imagen];
+  var v_id_carrusel = "carrusel-" + v_habitacion.id;
+  var v_indicadores = "";
+  var v_diapositivas = "";
+
+  for (var v_indice = 0; v_indice < v_fotos.length; v_indice++) {
+    var v_activa = v_indice === 0 ? " active" : "";
+
+    v_indicadores += '<button type="button" data-bs-target="#' + v_id_carrusel + '" data-bs-slide-to="' + v_indice + '"' +
+      (v_indice === 0 ? ' class="active" aria-current="true"' : "") +
+      ' aria-label="Foto ' + (v_indice + 1) + '"></button>';
+
+    v_diapositivas += '<div class="carousel-item' + v_activa + '">' +
+      '<img class="d-block w-100 card-img-top" src="' + v_fotos[v_indice] + '" alt="' + v_habitacion.nombre + " - foto " + (v_indice + 1) + '">' +
+      "</div>";
+  }
+
+  return '<div id="' + v_id_carrusel + '" class="carousel slide">' +
+    '<div class="carousel-indicators">' + v_indicadores + "</div>" +
+    '<div class="carousel-inner">' + v_diapositivas + "</div>" +
+    '<button class="carousel-control-prev" type="button" data-bs-target="#' + v_id_carrusel + '" data-bs-slide="prev">' +
+    '<span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>' +
+    '<button class="carousel-control-next" type="button" data-bs-target="#' + v_id_carrusel + '" data-bs-slide="next">' +
+    '<span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span></button>' +
+    "</div>";
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   var v_lista_habitaciones = document.getElementById("lista-habitaciones");
 
@@ -95,8 +124,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     v_lista_habitaciones.innerHTML = v_respuesta.data.map(function (v_habitacion) {
       var v_incluye = v_habitacion.incluye.map(function (v_elemento) { return "<li>" + v_elemento + "</li>"; }).join("");
-      return '<div class="col-md-6 col-lg-4"><article class="card h-100 border-0 shadow-sm">' +
-        '<img class="card-img-top" src="' + v_habitacion.imagen + '" alt="' + v_habitacion.nombre + '">' +
+      return '<div class="col-md-6 col-lg-4"><article class="card h-100 border-top border-warning border-3 shadow-sm">' +
+        f_crear_galeria(v_habitacion) +
         '<div class="card-body d-flex flex-column">' +
         '<h2 class="h5">' + v_habitacion.nombre + "</h2>" +
         "<p>" + v_habitacion.descripcion + "</p>" +
@@ -108,3 +137,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }).join("");
   });
 });
+

@@ -96,7 +96,12 @@ document.addEventListener("DOMContentLoaded", function () {
   var v_campo_llegada = document.getElementById("llegada");
   var v_campo_salida = document.getElementById("salida");
   var v_campo_huespedes = document.getElementById("huespedes");
-  var v_fecha_hoy = new Date().toISOString().split("T")[0];
+  var v_boton_enviar = v_formulario.querySelector('button[type="submit"]');
+  var v_hoy = new Date();
+  var v_anio = v_hoy.getFullYear();
+  var v_mes = String(v_hoy.getMonth() + 1).padStart(2, "0");
+  var v_dia = String(v_hoy.getDate()).padStart(2, "0");
+  var v_fecha_hoy = v_anio + "-" + v_mes + "-" + v_dia;
 
   v_campo_llegada.min = v_fecha_hoy;
   v_campo_salida.min = v_fecha_hoy;
@@ -137,6 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    v_boton_enviar.disabled = true;
     v_mensaje.innerHTML = '<div class="alert alert-info">Enviando reserva…</div>';
     v_api.f_crear_reserva({
       nombre: v_campo_nombre.value.trim(),
@@ -147,6 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
       salida: v_campo_salida.value,
       huespedes: Number(v_campo_huespedes.value)
     }).then(function (v_respuesta) {
+      v_boton_enviar.disabled = false;
       if (v_respuesta.ok) {
         v_mensaje.innerHTML = '<div class="alert alert-success">¡Reserva registrada! Código: <strong>' + v_respuesta.data.id + "</strong></div>";
         v_formulario.reset();

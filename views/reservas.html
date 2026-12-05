@@ -7,132 +7,102 @@
   <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="assets/css/reservas.css" rel="stylesheet">
 </head>
-<!--
-  bg-light: https://getbootstrap.com/docs/5.3/utilities/background/
--->
-<body class="bg-light" data-page="reservas">
+
+<body data-page="reservas">
+  <a class="saltar-contenido" href="#contenido">Saltar al formulario</a>
   <header id="app-header"></header>
 
-  <!--
-    container: https://getbootstrap.com/docs/5.3/layout/containers/
-    py-5:      https://getbootstrap.com/docs/5.3/utilities/spacing/
-  -->
-  <main class="container py-5">
-    <!--
-      mb-4: https://getbootstrap.com/docs/5.3/utilities/spacing/
-    -->
-    <h1 class="mb-4">Reserve su estadía</h1>
+  <main id="contenido" class="container reservas-contenido">
+    <div class="reservas-introduccion">
+      <p class="reservas-etiqueta">Hotel Grupo 1</p>
+      <h1>Reserve su estadía</h1>
+      <p>Complete sus datos para registrar una solicitud de reserva.</p>
+    </div>
 
-    <!--
-      row: https://getbootstrap.com/docs/5.3/layout/grid/
-    -->
-    <div class="row">
-      <!--
-        col-lg-8: https://getbootstrap.com/docs/5.3/layout/grid/
-      -->
-      <section class="col-lg-8">
-        <!--
-          card:      https://getbootstrap.com/docs/5.3/components/card/
-          card-body: https://getbootstrap.com/docs/5.3/components/card/#body
-          border-0:  https://getbootstrap.com/docs/5.3/utilities/borders/
-          shadow-sm: https://getbootstrap.com/docs/5.3/utilities/shadows/
-        -->
-        <form id="form-reserva" class="card card-body border-0 shadow-sm" novalidate>
-          <!--
-            g-3: https://getbootstrap.com/docs/5.3/layout/gutters/
-          -->
-          <div class="row g-3">
-            <!--
-              col-md-6: https://getbootstrap.com/docs/5.3/layout/grid/
-            -->
-            <div class="col-md-6">
-              <!--
-                form-label: https://getbootstrap.com/docs/5.3/forms/form-control/
-              -->
-              <label class="form-label" for="nombre">Nombre completo</label>
-              <!--
-                form-control: https://getbootstrap.com/docs/5.3/forms/form-control/
-              -->
-              <input class="form-control" id="nombre" type="text" autocomplete="name">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        
+        <form id="form-reserva" class="reserva-tarjeta" aria-label="Solicitud de reserva" aria-describedby="campos-obligatorios">
+          <p id="campos-obligatorios" class="reserva-ayuda">Todos los campos son obligatorios.</p>
+
+          <fieldset class="reserva-seccion">
+            <legend>Datos personales</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="nombre">Nombre completo</label>
+                <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="name" minlength="3" placeholder="Ejemplo: Ana Vargas" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="correo">Correo electrónico</label>
+                <input class="form-control" id="correo" name="correo" type="email" autocomplete="email" placeholder="ejemplo@correo.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="telefono">Teléfono</label>
+                <input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="numeric" minlength="8" maxlength="8" pattern="[0-9]{8}" placeholder="Ejemplo: 88888888" aria-describedby="ayuda-telefono" required>
+                <p id="ayuda-telefono" class="form-text">Ingrese 8 dígitos, sin espacios ni guiones.</p>
+              </div>
             </div>
-            <div class="col-md-6">
-              <label class="form-label" for="correo">Correo electrónico</label>
-              <input class="form-control" id="correo" type="email" autocomplete="email">
+          </fieldset>
+
+          <fieldset class="reserva-seccion">
+            <legend>Datos de la estadía</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="habitacion">Habitación</label>
+                <select class="form-select" id="habitacion" name="habitacionId" required>
+                  <option value="">Seleccione una habitación</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="llegada">Llegada</label>
+                <input class="form-control" id="llegada" name="llegada" type="date" aria-describedby="ayuda-fechas" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="salida">Salida</label>
+                <input class="form-control" id="salida" name="salida" type="date" aria-describedby="ayuda-fechas" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="huespedes">Huéspedes</label>
+                <input class="form-control" id="huespedes" name="huespedes" type="number" min="1" max="5" step="1" value="1" aria-describedby="ayuda-huespedes" required>
+              </div>
+              <div class="col-12">
+                <p id="ayuda-fechas" class="form-text">La llegada puede ser desde hoy. La salida debe ser posterior a la llegada.</p>
+                <p id="ayuda-huespedes" class="form-text">Capacidad máxima: Estándar, 2 personas; Suite Junior, 3; Familiar, 5.</p>
+              </div>
             </div>
-            <div class="col-md-6">
-              <label class="form-label" for="telefono">Teléfono (8 dígitos)</label>
-              <input class="form-control" id="telefono" type="tel" inputmode="numeric" maxlength="8">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label" for="habitacion">Habitación</label>
-              <!--
-                form-select: https://getbootstrap.com/docs/5.3/forms/select/
-              -->
-              <select class="form-select" id="habitacion">
-                <option value="">Seleccione…</option>
-              </select>
-            </div>
-            <!--
-              col-md-4: https://getbootstrap.com/docs/5.3/layout/grid/
-            -->
-            <div class="col-md-4">
-              <label class="form-label" for="llegada">Llegada</label>
-              <input class="form-control" id="llegada" type="date">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="salida">Salida</label>
-              <input class="form-control" id="salida" type="date">
-            </div>
-            <div class="col-md-4">
-              <label class="form-label" for="huespedes">Huéspedes</label>
-              <input class="form-control" id="huespedes" type="number" min="1" max="5" value="1">
-            </div>
+          </fieldset>
+
+          <div class="reserva-acciones">
+            <p class="reserva-ayuda">Su solicitud se registrará con estado pendiente.</p>
+            <button class="btn btn-warning reserva-boton" type="submit">Enviar solicitud de reserva</button>
           </div>
-          <!--
-            btn:              https://getbootstrap.com/docs/5.3/components/buttons/
-            btn-warning:      https://getbootstrap.com/docs/5.3/components/buttons/
-            mt-4:             https://getbootstrap.com/docs/5.3/utilities/spacing/
-            align-self-start: https://getbootstrap.com/docs/5.3/utilities/flex/#align-self
-          -->
-          <button class="btn btn-warning mt-4 align-self-start" type="submit">Enviar reserva</button>
         </form>
-        <!--
-          mt-3: https://getbootstrap.com/docs/5.3/utilities/spacing/
-        -->
-        <div id="mensaje-reserva" class="mt-3" aria-live="polite"></div>
-      </section>
+        <div id="mensaje-reserva" class="mt-3" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
 
-      <!--
-        col-lg-4: https://getbootstrap.com/docs/5.3/layout/grid/
-        mt-lg-0:  https://getbootstrap.com/docs/5.3/utilities/spacing/
-      -->
-      <aside class="col-lg-4 mt-4 mt-lg-0">
-        <div class="card card-body border-0 shadow-sm">
-          <!--
-            h5: https://getbootstrap.com/docs/5.3/content/typography/#headings
-          -->
-          <h2 class="h5">Información</h2>
-          <!--
-            mb-1: https://getbootstrap.com/docs/5.3/utilities/spacing/
-          -->
-          <p class="mb-1">Check-in: 3:00 p. m.</p>
-          <p class="mb-1">Check-out: 11:00 a. m.</p>
-          <!--
-            mb-0: https://getbootstrap.com/docs/5.3/utilities/spacing/
-          -->
-          <p class="mb-0">Cancelación gratuita hasta 48 horas antes.</p>
+      <aside class="col-lg-4" aria-labelledby="titulo-informacion">
+        <div class="reserva-tarjeta reserva-informacion">
+          <h2 id="titulo-informacion">Informacion de su estadía</h2>
+          <dl class="reserva-horarios">
+            <div>
+              <dt>Check-in</dt>
+              <dd>3:00 p. m.</dd>
+            </div>
+            <div>
+              <dt>Check-out</dt>
+              <dd>11:00 a. m.</dd>
+            </div>
+          </dl>
+          <div class="reserva-nota">
+            <h3>Antes de enviar</h3>
+            <p>Revise las fechas, el correo y la cantidad de huespedes. Al registar la solicitud, recibira un codigo de reserva en pantalla</p>
+          </div>
         </div>
       </aside>
-    </div>
+
   </main>
 
-  <!--
-    bg-white:   https://getbootstrap.com/docs/5.3/utilities/background/
-    border-top: https://getbootstrap.com/docs/5.3/utilities/borders/
-    mt-5:       https://getbootstrap.com/docs/5.3/utilities/spacing/
-  -->
   <footer id="app-footer" class="bg-white border-top mt-5"></footer>
-
   <script src="assets/lib/jquery/jquery.min.js"></script>
   <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="assets/js/reservas.js"></script>
