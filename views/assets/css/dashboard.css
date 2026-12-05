@@ -289,3 +289,21 @@ body[data-page="dashboard"] #grafico-tipos {
   color: #b42318;
 }
 /* Fin COLORES DE ESTADOS DE RESERVAS */
+
+
+/*Inicio del fondo de la pantalla de varios tonos de colores*/
+
+body.bg-light[data-page="dashboard"] {
+  background: linear-gradient(
+    120deg,
+    #6499c5 0%,
+    #c9dff0 25%,
+    #f5f5f5 50%,
+    #f8e5b5 75%,
+    #e5bd65 100%
+  ) !important;
+
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+/*fin del fondo de la pantalla de varios tonos de colores*/
