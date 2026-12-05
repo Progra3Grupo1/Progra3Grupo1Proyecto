@@ -401,7 +401,7 @@ body.bg-light[data-page="dashboard"] {
   z-index: 1;
 }
 
-/* ===== FONDO GENERAL DEL DASHBOARD ===== */
+/* FONDO EXTERIOR DERECHA*/
 body.bg-light[data-page="dashboard"] {
   background: linear-gradient(
     120deg,
@@ -421,7 +421,7 @@ body.bg-light[data-page="dashboard"] main.container {
   z-index: 1;
 }
 
-/* ===== ONDA SUPERIOR IZQUIERDA ===== */
+/*    FONDO SUPERIOR IZQUIERDA */
 body.bg-light[data-page="dashboard"]::before {
   content: "";
   position: fixed;
@@ -456,7 +456,7 @@ body.bg-light[data-page="dashboard"]::after {
   pointer-events: none;
 }
 
-/* ===== DECORACIÓN INFERIOR DERECHA ===== */
+/*    FONDO INFERIOR DERECHA */
 .dashboard-fondo-ondas {
   position: fixed;
   right: -120px;
@@ -486,4 +486,13 @@ body.bg-light[data-page="dashboard"]::after {
   transform: rotate(8deg);
   z-index: 0;
   pointer-events: none;
+}
+
+/* Degradado uniforme para todas las tarjetas KPI */
+
+#indicadores-hotel article .card.kpi-card,
+#indicadores-movimiento article .card.kpi-card {
+  background: linear-gradient(135deg, #102d50, #24618d, #d4af37) !important;
+
+  border: 2px solid #d4af37 !important;
 }
