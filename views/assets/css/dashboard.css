@@ -400,3 +400,64 @@ body.bg-light[data-page="dashboard"] {
   position: relative;
   z-index: 1;
 }
+
+
+
+/* ===== FONDO GENERAL DEL DASHBOARD ===== */
+body.bg-light[data-page="dashboard"] {
+    background: linear-gradient(
+        120deg,
+        #cfe4f6 0%,
+        #edf5fb 35%,
+        #f8f5ee 60%,
+        #f5df9b 100%
+    ) !important;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Contenedor principal */
+body.bg-light[data-page="dashboard"] main.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== ONDA SUPERIOR IZQUIERDA ===== */
+body.bg-light[data-page="dashboard"]::before {
+    content: "";
+    position: fixed;
+    top: -80px;
+    left: -120px;
+    width: 520px;
+    height: 220px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.65),
+        rgba(100, 153, 197, 0.28),
+        rgba(229, 189, 101, 0.28)
+    );
+    border-radius: 0 0 220px 0;
+    transform: rotate(-8deg);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Línea dorada superior */
+body.bg-light[data-page="dashboard"]::after {
+    content: "";
+    position: fixed;
+    top: 18px;
+    left: 120px;
+    width: 420px;
+    height: 140px;
+    border-top: 4px solid rgba(229, 189, 101, 0.95);
+    border-radius: 0 0 220px 0;
+    transform: rotate(-10deg);
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+
+
