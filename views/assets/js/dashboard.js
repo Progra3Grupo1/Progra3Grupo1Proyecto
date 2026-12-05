@@ -48,7 +48,7 @@ var v_tiempo_espera_milisegundos = 8000;
       return (
         '<aside class="sidebar-hotel">' +
         '<div class="sidebar-logo">' +
-        '<div class="logo-icon">★</div>' +
+        '<div class="logo-icon"><img src="assets/img/Hotel.png" alt="Hotel" width="65" height="65"></div>' +
         "<h2>Hotel Grupo 1</h2>" +
         '<div class="estrellas">★★★★★</div>' +
         "</div>" +
