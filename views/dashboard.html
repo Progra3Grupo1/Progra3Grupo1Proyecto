@@ -1,187 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hotel Grupo 1 | Dashboard</title>
-  <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/lib/datatables/dataTables.bootstrap5.min.css" rel="stylesheet">
-  <link href="assets/css/dashboard.css" rel="stylesheet">
-</head>
-<!--
-  bg-light: https://getbootstrap.com/docs/5.3/utilities/background/
--->
-<body class="bg-light" data-page="dashboard">
-  <header id="app-header"></header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Grupo 1 | Dashboard</title>
+    <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link
+      href="assets/lib/datatables/dataTables.bootstrap5.min.css"
+      rel="stylesheet"
+    />
+    <link href="assets/css/dashboard.css" rel="stylesheet" />
+  </head>
 
-  <!--
-    container: https://getbootstrap.com/docs/5.3/layout/containers/
-    py-4:      https://getbootstrap.com/docs/5.3/utilities/spacing/
-  -->
-  <main class="container py-4">
-    <h1>Estadistica de Hotel</h1>
-    <!--
-      text-muted: https://getbootstrap.com/docs/5.3/utilities/colors/
-    -->
-    <p id="saludo" class="text-muted"></p>
+  <body class="bg-light" data-page="dashboard">
+    <header id="app-header"></header>
 
-    
-    <!-- TARJETAS KPI DEL HOTEL -->
-<section class="row g-3 mb-4" id="indicadores-hotel">
+    <main class="container py-4">
+      <h1>Estadistica de Hotel</h1>
 
-  <article class="col-md-6 col-xl-3">
-    <div class="card kpi-card kpi-principal">
-      <div class="card-body">
-        <div class="kpi-icon">♜</div>
-        <h3 id="indicador-tipos">0</h3>
-        <p>Tipos de habitación</p>
-        <small>Categorías registradas</small>
-      </div>
-    </div>
-  </article>
+      <p id="saludo" class="text-muted"></p>
 
-  <article class="col-md-6 col-xl-3">
-    <div class="card kpi-card">
-      <div class="card-body">
-        <div class="kpi-icon">▣</div>
-        <h3 id="indicador-reservas">0</h3>
-        <p>Reservas recientes</p>
-        <small>Registros del hotel</small>
-      </div>
-    </div>
-  </article>
-
-  <article class="col-md-6 col-xl-3">
-    <div class="card kpi-card">
-      <div class="card-body">
-        <div class="kpi-icon">◷</div>
-        <h3 id="indicador-pendientes">0</h3>
-        <p>Reservas pendientes</p>
-        <small>Esperando confirmación</small>
-      </div>
-    </div>
-  </article>
-
-  <article class="col-md-6 col-xl-3">
-    <div class="card kpi-card">
-      <div class="card-body">
-        <div class="kpi-icon">↗</div>
-        <h3 id="indicador-ocupacion">0%</h3>
-        <p>Ocupación promedio</p>
-        <small>Promedio mensual</small>
-      </div>
-    </div>
-  </article>
-
-</section>
-
-<!-- INDICADORES DE LLEGADAS Y SALIDAS -->
-<section class="row g-3 mb-4" id="indicadores-movimiento">
-
-    <article class="col-md-6">
-        <div class="card kpi-card">
+      <!-- TARJETAS KPI DEL HOTEL -->
+      <section class="row g-3 mb-4" id="indicadores-hotel">
+        <article class="col-md-6 col-xl-3">
+          <div class="card kpi-card kpi-principal">
             <div class="card-body">
-                <div class="kpi-icon">➜</div>
-                <h3 id="indicador-llegadas">0</h3>
-                <p>Próximas llegadas</p>
-                <small>Reservas pendientes de llegada</small>
+              <div class="kpi-icon">♜</div>
+              <h3 id="indicador-tipos">0</h3>
+              <p>Tipos de habitación</p>
+              <small>Categorías registradas</small>
             </div>
-        </div>
-    </article>
+          </div>
+        </article>
 
-    <article class="col-md-6">
-        <div class="card kpi-card">
+        <article class="col-md-6 col-xl-3">
+          <div class="card kpi-card">
             <div class="card-body">
-                <div class="kpi-icon">➜</div>
-                <h3 id="indicador-salidas">0</h3>
-                <p>Salidas de hoy</p>
-                <small>Reservas con salida programada</small>
+              <div class="kpi-icon">▣</div>
+              <h3 id="indicador-reservas">0</h3>
+              <p>Reservas recientes</p>
+              <small>Registros del hotel</small>
             </div>
-        </div>
-    </article>
+          </div>
+        </article>
 
-</section>
-  
-<!-- TERMINA TARJETAS KPI DEL HOTEL -->
-    <!--
-      alert:        https://getbootstrap.com/docs/5.3/components/alerts/
-      alert-danger: https://getbootstrap.com/docs/5.3/components/alerts/
-      d-none:       https://getbootstrap.com/docs/5.3/utilities/display/
-    -->
-    <div id="error-dashboard" class="alert alert-danger d-none"></div>
+        <article class="col-md-6 col-xl-3">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-icon">◷</div>
+              <h3 id="indicador-pendientes">0</h3>
+              <p>Reservas pendientes</p>
+              <small>Esperando confirmación</small>
+            </div>
+          </div>
+        </article>
 
-    <!--
-      row:  https://getbootstrap.com/docs/5.3/layout/grid/
-      g-4:  https://getbootstrap.com/docs/5.3/layout/gutters/
-      mb-4: https://getbootstrap.com/docs/5.3/utilities/spacing/
-    -->
-    <section class="row g-4 mb-4">
-      <!--
-        col-lg-8: https://getbootstrap.com/docs/5.3/layout/grid/
-      -->
-      <article class="col-lg-8">
-        <!--
-          card:      https://getbootstrap.com/docs/5.3/components/card/
-          card-body: https://getbootstrap.com/docs/5.3/components/card/#body
-          border-0:  https://getbootstrap.com/docs/5.3/utilities/borders/
-          shadow-sm: https://getbootstrap.com/docs/5.3/utilities/shadows/
-        -->
-        <div class="card card-body border-0 shadow-sm">
-          <!--
-            h5: https://getbootstrap.com/docs/5.3/content/typography/#headings
-          -->
-          <h2 class="h5">Ocupación mensual</h2>
-          <!--
-            ratio:      https://getbootstrap.com/docs/5.3/helpers/ratio/
-            ratio-16x9: https://getbootstrap.com/docs/5.3/helpers/ratio/#aspect-ratios
-          -->
-          <div class="ratio ratio-16x9"><canvas id="grafico-ocupacion"></canvas></div>
-        </div>
-      </article>
-      <!--
-        col-lg-4: https://getbootstrap.com/docs/5.3/layout/grid/
-      -->
-      <article class="col-lg-4">
-        <div class="card card-body border-0 shadow-sm">
-          <h2 class="h5">Tipos de reserva</h2>
-          <!--
-            ratio-1x1: https://getbootstrap.com/docs/5.3/helpers/ratio/#aspect-ratios
-          -->
-          <div class="ratio ratio-1x1"><canvas id="grafico-tipos"></canvas></div>
-        </div>
-      </article>
-    </section>
+        <article class="col-md-6 col-xl-3">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-icon">↗</div>
+              <h3 id="indicador-ocupacion">0%</h3>
+              <p>Ocupación promedio</p>
+              <small>Promedio mensual</small>
+            </div>
+          </div>
+        </article>
+      </section>
 
-    <section class="card card-body border-0 shadow-sm mb-4">
-      <h2 class="h5">Reservas Programadas</h2>
-      <!--
-        table:         https://getbootstrap.com/docs/5.3/content/tables/
-        table-striped: https://getbootstrap.com/docs/5.3/content/tables/#striped-rows
-        w-100:         https://getbootstrap.com/docs/5.3/utilities/sizing/
-      -->
-      <table id="tabla-reservas" class="table table-striped w-100"></table>
-    </section>
+      <!-- INDICADORES DE LLEGADAS Y SALIDAS -->
+      <section class="row g-3 mb-4" id="indicadores-movimiento">
+        <article class="col-md-6">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-icon">➜</div>
+              <h3 id="indicador-llegadas">0</h3>
+              <p>Próximas llegadas</p>
+              <small>Reservas pendientes de llegada</small>
+            </div>
+          </div>
+        </article>
 
-    <section class="card card-body border-0 shadow-sm">
-      <h2 class="h5">Calendario de ocupación</h2>
-      <div id="calendario"></div>
-    </section>
-  </main>
+        <article class="col-md-6">
+          <div class="card kpi-card">
+            <div class="card-body">
+              <div class="kpi-icon">➜</div>
+              <h3 id="indicador-salidas">0</h3>
+              <p>Salidas de hoy</p>
+              <small>Reservas con salida programada</small>
+            </div>
+          </div>
+        </article>
+      </section>
 
-  <!--
-    bg-white:   https://getbootstrap.com/docs/5.3/utilities/background/
-    border-top: https://getbootstrap.com/docs/5.3/utilities/borders/
-    mt-5:       https://getbootstrap.com/docs/5.3/utilities/spacing/
-  -->
-  <footer id="app-footer" class="bg-white border-top mt-5"></footer>
+      <!-- TERMINA TARJETAS KPI DEL HOTEL -->
 
-  <script src="assets/lib/jquery/jquery.min.js"></script>
-  <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="assets/lib/chartjs/chart.umd.min.js"></script>
-  <script src="assets/lib/datatables/dataTables.min.js"></script>
-  <script src="assets/lib/datatables/dataTables.bootstrap5.min.js"></script>
-  <script src="assets/lib/fullcalendar/index.global.min.js"></script>
-  <script src="assets/lib/fullcalendar/es.global.min.js"></script>
-  <script src="assets/js/dashboard.js"></script>
-</body>
+      <div id="error-dashboard" class="alert alert-danger d-none"></div>
+
+      <section class="row g-4 mb-4">
+        <article class="col-lg-8">
+          <div class="card card-body border-0 shadow-sm">
+            <h2 class="h5">Ocupación mensual</h2>
+
+            <div class="ratio ratio-16x9">
+              <canvas id="grafico-ocupacion"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-lg-4">
+          <div class="card card-body border-0 shadow-sm">
+            <h2 class="h5">Tipos de reserva</h2>
+
+            <div class="ratio ratio-1x1">
+              <canvas id="grafico-tipos"></canvas>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card card-body border-0 shadow-sm mb-4">
+        <h2 class="h5">Reservas Programadas</h2>
+
+        <table id="tabla-reservas" class="table table-striped w-100"></table>
+      </section>
+
+      <section class="card card-body border-0 shadow-sm">
+        <h2 class="h5">Calendario de ocupación</h2>
+        <div id="calendario"></div>
+      </section>
+    </main>
+
+    <footer id="app-footer" class="bg-white border-top mt-5"></footer>
+
+    <script src="assets/lib/jquery/jquery.min.js"></script>
+    <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/lib/chartjs/chart.umd.min.js"></script>
+    <script src="assets/lib/datatables/dataTables.min.js"></script>
+    <script src="assets/lib/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="assets/lib/fullcalendar/index.global.min.js"></script>
+    <script src="assets/lib/fullcalendar/es.global.min.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
 </html>
