@@ -1,2 +1,4 @@
 .card-img-top { height: 200px; object-fit: cover; }
 
+/* Texto introductorio de la sección de servicios */
+.texto-servicios { text-align: justify;}

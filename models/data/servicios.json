@@ -8,19 +8,43 @@
     {
         "id": "spa",
         "nombre": "Spa y bienestar",
-        "descripcion": "Masajes, sauna y tratamientos relajantes para desconectarse.",
+        "descripcion": "Masajes, sauna y tratamientos relajantes para disfrutar de un momento de descanso.",
         "imagen": "assets/img/spa.jpg"
     },
     {
         "id": "tours",
-        "nombre": "Tours y aventuras",
-        "descripcion": "Excursiones guiadas a volcanes, cataratas y plantaciones de café.",
+        "nombre": "Tours guiados",
+        "descripcion": "Recorridos a volcanes, plantaciones de café y otros atractivos naturales de la región.",
         "imagen": "assets/img/tours.jpg"
+    },
+    {
+        "id": "aventuras",
+        "nombre": "Aventuras",
+        "descripcion": "Actividades al aire libre para quienes desean disfrutar de la naturaleza y la aventura.",
+        "imagen": "assets/img/aventuras.jpg"
     },
     {
         "id": "piscina",
         "nombre": "Piscina climatizada",
-        "descripcion": "Piscina al aire libre con bar y área de descanso.",
+        "descripcion": "Piscina al aire libre con área de descanso para disfrutar durante la estadía.",
         "imagen": "assets/img/piscina.jpg"
+    },
+    {
+        "id": "parqueo",
+        "nombre": "Parqueo",
+        "descripcion": "Área de estacionamiento disponible para mayor comodidad de nuestros huéspedes.",
+        "imagen": "assets/img/parqueo.jpg"
+    },
+    {
+        "id": "wifi",
+        "nombre": "Wi-Fi",
+        "descripcion": "Conexión inalámbrica disponible para nuestros huéspedes en las instalaciones del hotel.",
+        "imagen": "assets/img/wifi.jpg"
+    },
+    {
+        "id": "desayuno",
+        "nombre": "Desayuno incluido",
+        "descripcion": "Opciones de desayuno para comenzar el día con productos frescos y variados.",
+        "imagen": "assets/img/desayuno.jpg"
     }
 ]
