@@ -96,6 +96,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var v_campo_llegada = document.getElementById("llegada");
   var v_campo_salida = document.getElementById("salida");
   var v_campo_huespedes = document.getElementById("huespedes");
+  var v_reserva_confirmada = null;
+  var v_modal = new bootstrap.Modal(document.getElementById("modal-reserva"));
   var v_boton_enviar = v_formulario.querySelector('button[type="submit"]');
   var v_hoy = new Date();
   var v_anio = v_hoy.getFullYear();
@@ -133,6 +135,51 @@ document.addEventListener("DOMContentLoaded", function () {
     return v_errores;
   }
 
+  function f_moneda(v_valor) {
+    return "$" + Number(v_valor).toFixed(2);
+  }
+
+  function f_mostrar_reserva(v_reserva) {
+    var v_datos = {
+      codigo: v_reserva.id, estado: v_reserva.estado, nombre: v_reserva.nombre,
+      habitacion: v_reserva.habitacionNombre, llegada: v_reserva.llegada,
+      salida: v_reserva.salida, huespedes: v_reserva.huespedes,
+      precio: f_moneda(v_reserva.precioNoche), noches: v_reserva.noches,
+      total: f_moneda(v_reserva.total)
+    };
+    for (var v_campo in v_datos) {
+      document.getElementById("resumen-" + v_campo).textContent = v_datos[v_campo];
+    }
+    document.getElementById("error-descarga").textContent = "";
+    v_modal.show();
+  }
+
+  document.getElementById("descargar-txt").addEventListener("click", function () {
+    if (!v_reserva_confirmada) { return; }
+
+    var v_r = v_reserva_confirmada;
+    var v_texto = "HOTEL GRUPO 1 - RESERVA CONFIRMADA\r\n\r\n" +
+      "Código: " + v_r.id + "\r\n" +
+      "Estado: " + v_r.estado + "\r\n" +
+      "Huésped: " + v_r.nombre + "\r\n" +
+      "Habitación: " + v_r.habitacionNombre + "\r\n" +
+      "Llegada: " + v_r.llegada + "\r\n" +
+      "Salida: " + v_r.salida + "\r\n" +
+      "Huéspedes: " + v_r.huespedes + "\r\n" +
+      "Precio por noche: " + f_moneda(v_r.precioNoche) + "\r\n" +
+      "Noches: " + v_r.noches + "\r\n" +
+      "Total estimado: " + f_moneda(v_r.total) + "\r\n\r\n" +
+      "No incluye impuestos ni servicios adicionales.";
+
+    // Creamos un archivo de texto y un enlace para descargarlo.
+    var v_archivo = new Blob(["\uFEFF", v_texto], { type: "text/plain;charset=utf-8" });
+    var v_enlace = document.createElement("a");
+    v_enlace.href = URL.createObjectURL(v_archivo);
+    v_enlace.download = "reserva-" + v_r.id + ".txt";
+    v_enlace.click();
+    URL.revokeObjectURL(v_enlace.href);
+  });
+
   v_formulario.addEventListener("submit", function (v_evento) {
     v_evento.preventDefault();
     var v_errores = f_validar();
@@ -155,7 +202,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }).then(function (v_respuesta) {
       v_boton_enviar.disabled = false;
       if (v_respuesta.ok) {
-        v_mensaje.innerHTML = '<div class="alert alert-success">¡Reserva registrada! Código: <strong>' + v_respuesta.data.id + "</strong></div>";
+        v_reserva_confirmada = v_respuesta.data;
+        v_mensaje.textContent = "Reserva confirmada. Código: " + v_reserva_confirmada.id;
+        f_mostrar_reserva(v_reserva_confirmada);
         v_formulario.reset();
       } else {
         v_mensaje.innerHTML = '<div class="alert alert-danger">' + v_respuesta.error.message + "</div>";

@@ -91,6 +91,18 @@ $v_datos_reserva['llegada'] = $v_fecha_llegada;
 $v_datos_reserva['salida'] = $v_fecha_salida;
 $v_datos_reserva['huespedes'] = $v_cantidad_huespedes;
 
+// El precio y las noches se calculan en el servidor.
+$v_llegada = new DateTime($v_fecha_llegada);
+$v_salida = new DateTime($v_fecha_salida);
+$v_noches = $v_llegada->diff($v_salida)->days;
+$v_datos_reserva['habitacionNombre'] = $v_habitacion['nombre'];
+$v_datos_reserva['precioNoche'] = $v_habitacion['precioNoche'];
+$v_datos_reserva['noches'] = $v_noches;
+$v_datos_reserva['total'] = $v_habitacion['precioNoche'] * $v_noches;
+
 $v_reserva_creada = Reserva::f_crear($v_datos_reserva);
+if ($v_reserva_creada === null) {
+    Respuesta::f_responder_error(409, 'NO_DISPONIBLE', 'La habitación no está disponible para esas fechas.');
+}
 
 Respuesta::f_responder_ok($v_reserva_creada, 201);
