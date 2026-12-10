@@ -506,3 +506,26 @@ body.bg-light[data-page="dashboard"]::after {
   box-shadow: 0 6px 20px rgba(30, 64, 175, 0.15);
 }
 /*fin esta es la parte de mi fondo de la grafica ocupacion*/
+
+/* inicio Fondo de la gráfica de tipos de reserva */
+.fondo-tipos-reserva {
+  background: linear-gradient(135deg, #e0f2fe, #bfdbfe, #dbeafe) !important;
+
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(30, 64, 175, 0.15);
+}
+
+/* fin Fondo de la gráfica de tipos de reserva */
+
+/*  inicio Efecto al pasar el mouse sobre la grafica */
+.card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+/*  fin git add views/assets/css/dashboard.cssEfecto al pasar el mouse sobre la grafica */
