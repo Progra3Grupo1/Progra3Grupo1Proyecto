@@ -540,3 +540,10 @@ body.bg-light[data-page="dashboard"]::after {
   color: #e9a23b;
 }
 /* fin Efecto para los títulos de las gráficas */
+
+/* inicio Efecto al pasar el mouse sobre las reservas Programadas */
+#tabla-reservas tbody tr:hover td {
+  background-color: #dbeafe !important;
+  transition: background-color 0.3s ease;
+}
+/* fin Efecto al pasar el mouse sobre las reservas Programadas */
