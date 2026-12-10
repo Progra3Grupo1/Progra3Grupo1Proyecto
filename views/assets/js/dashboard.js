@@ -291,18 +291,43 @@ document.addEventListener("DOMContentLoaded", function () {
       },
     });
 
-    new Chart(document.getElementById("grafico-tipos"), {
-      type: "doughnut",
+    new Chart(document.getElementById("grafico-tipos"), {        //mi enlace con canvas
+      type: "bar", // mi estilo de barras
       data: {
-        labels: v_estadisticas.tiposReserva.labels,
+        //contiene mi informacion agregda
+        labels: v_estadisticas.tiposReserva.labels, // mis nombres
         datasets: [
+          // mis datos e la grafica
+
           {
             data: v_estadisticas.tiposReserva.valores,
+
             backgroundColor: ["#1b4965", "#e9a23b", "#5fa8d3"],
           },
         ],
       },
-      options: { maintainAspectRatio: false },
+      options: {
+        maintainAspectRatio: false,
+
+        plugins: {
+          // contine mi configuracion de lo comple mentos chart
+          legend: {
+            display: false, // Oculte el texto que no quiero mostrar en mi configuracion anterior
+          },
+        },
+
+        scales: {
+          // me permite configurar mis ejes de la grafica
+          y: {
+            // mi ubicacion del eje vertical
+            beginAtZero: true, //me permitemie grafiac empiece desde 0
+            ticks: {
+              // mis marcar y mi etiquetas numericas
+              stepSize: 1, // me hace intervalos mi grafica
+            },
+          },
+        },
+      },
     });
 
     //ABLA DE RESERVAS DEL HOTEL
