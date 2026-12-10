@@ -496,3 +496,13 @@ body.bg-light[data-page="dashboard"]::after {
 
   border: 2px solid #d4af37 !important;
 }
+
+/*inicio esta es la parte de mi fondo de la grafica ocupacion*/
+
+.fondo-ocupacion {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe, #93c5fd) !important;
+
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(30, 64, 175, 0.15);
+}
+/*fin esta es la parte de mi fondo de la grafica ocupacion*/
