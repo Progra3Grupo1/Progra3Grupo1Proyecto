@@ -35,6 +35,8 @@ class Estadistica
         $v_etiquetas = array();    //Puede almacenar nombres
         $v_valores = array();        //Puede almacenar cantidades
 
+        // Recorre todas las habitaciones del hotel.
+        // Guarda el nombre y comienza el contador de reservas en cero.
         foreach ($v_habitaciones as $v_habitacion) {
             $v_etiquetas[] = $v_habitacion['nombre'];
             $v_valores[] = 0;

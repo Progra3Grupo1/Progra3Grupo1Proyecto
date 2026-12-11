@@ -22,5 +22,17 @@
         "llegada": "2026-11-17",
         "salida": "2026-11-19",
         "huespedes": 2
+    },
+    {
+        "id": "R-1008",
+        "estado": "Pendiente",
+        "creada": "2026-12-06T18:33:19+01:00",
+        "nombre": "Anderson Rodríguez",
+        "correo": "manueltcr89@gmail.com",
+        "telefono": "61979601",
+        "habitacionId": "familiar",
+        "llegada": "2026-12-26",
+        "salida": "2027-01-04",
+        "huespedes": 2
     }
 ]
