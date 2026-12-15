@@ -1,142 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hotel Grupo 1 | Reservas</title>
-  <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/reservas.css" rel="stylesheet">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Grupo 1 | Reservas</title>
+    <link href="assets/lib/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/reservas.css" rel="stylesheet" />
+  </head>
 
-<body data-page="reservas">
-  <a class="saltar-contenido" href="#contenido">Saltar al formulario</a>
-  <header id="app-header"></header>
+  <body data-page="reservas">
+    <a class="saltar-contenido" href="#contenido">Saltar al formulario</a>
+    <header id="app-header"></header>
 
-  <main id="contenido" class="container reservas-contenido">
-    <div class="reservas-introduccion">
-      <p class="reservas-etiqueta">Hotel Grupo 1</p>
-      <h1>Reserve su estadía</h1>
-      <p>Complete sus datos para confirmar su reserva.</p>
-    </div>
-
-    <div class="row g-4 align-items-start">
-      <div class="col-lg-8">
-        
-        <form id="form-reserva" class="reserva-tarjeta" aria-label="Solicitud de reserva" aria-describedby="campos-obligatorios">
-          <p id="campos-obligatorios" class="reserva-ayuda">Todos los campos son obligatorios.</p>
-
-          <fieldset class="reserva-seccion">
-            <legend>Datos personales</legend>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label" for="nombre">Nombre completo</label>
-                <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="name" minlength="3" placeholder="Ejemplo: Ana Vargas" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="correo">Correo electrónico</label>
-                <input class="form-control" id="correo" name="correo" type="email" autocomplete="email" placeholder="ejemplo@correo.com" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="telefono">Teléfono</label>
-                <input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="numeric" minlength="8" maxlength="8" pattern="[0-9]{8}" placeholder="Ejemplo: 88888888" aria-describedby="ayuda-telefono" required>
-                <p id="ayuda-telefono" class="form-text">Ingrese 8 dígitos, sin espacios ni guiones.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset class="reserva-seccion">
-            <legend>Datos de la estadía</legend>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label" for="habitacion">Habitación</label>
-                <select class="form-select" id="habitacion" name="habitacionId" required>
-                  <option value="">Seleccione una habitación</option>
-                </select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="llegada">Llegada</label>
-                <input class="form-control" id="llegada" name="llegada" type="date" aria-describedby="ayuda-fechas" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="salida">Salida</label>
-                <input class="form-control" id="salida" name="salida" type="date" aria-describedby="ayuda-fechas" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="huespedes">Huéspedes</label>
-                <input class="form-control" id="huespedes" name="huespedes" type="number" min="1" max="5" step="1" value="1" aria-describedby="ayuda-huespedes" required>
-              </div>
-              <div class="col-12">
-                <p id="ayuda-fechas" class="form-text">La llegada puede ser desde hoy. La salida debe ser posterior a la llegada.</p>
-                <p id="ayuda-huespedes" class="form-text">Capacidad máxima: Estándar, 2 personas; Suite Junior, 3; Familiar, 5.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <div class="reserva-acciones">
-            <p class="reserva-ayuda">Verificaremos la disponibilidad antes de confirmar su reserva.</p>
-            <button class="btn btn-warning reserva-boton" type="submit">Confirmar reserva</button>
-          </div>
-        </form>
-        <div id="mensaje-reserva" class="mt-3" role="status" aria-live="polite" aria-atomic="true"></div>
+    <main id="contenido" class="container reservas-contenido">
+      <div class="reservas-introduccion">
+        <p class="reservas-etiqueta">Hotel Grupo 1</p>
+        <h1>Reserve su estadía</h1>
+        <p>Complete sus datos para confirmar su reserva.</p>
       </div>
 
-      <aside class="col-lg-4" aria-labelledby="titulo-informacion">
-        <div class="reserva-tarjeta reserva-informacion">
-          <h2 id="titulo-informacion">Informacion de su estadía</h2>
-          <dl class="reserva-horarios">
-            <div>
-              <dt>Check-in</dt>
-              <dd>3:00 p. m.</dd>
-            </div>
-            <div>
-              <dt>Check-out</dt>
-              <dd>11:00 a. m.</dd>
-            </div>
-          </dl>
-          <div class="reserva-nota">
-            <h3>Antes de enviar</h3>
-            <p>Revise las fechas, el correo y la cantidad de huespedes. Al confirmar la reserva, recibirá un código y podrá descargar su comprobante en un archivo de texto.</p>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </main>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
+          <form
+            id="form-reserva"
+            class="reserva-tarjeta"
+            aria-label="Solicitud de reserva"
+            aria-describedby="campos-obligatorios"
+          >
+            <p id="campos-obligatorios" class="reserva-ayuda">
+              Todos los campos son obligatorios.
+            </p>
 
-  <div class="modal fade" id="modal-reserva" tabindex="-1" aria-labelledby="titulo-modal-reserva" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5" id="titulo-modal-reserva">¡Reserva confirmada!</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            <fieldset class="reserva-seccion">
+              <legend>Datos personales</legend>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label" for="nombre">Nombre completo</label>
+                  <input
+                    class="form-control"
+                    id="nombre"
+                    name="nombre"
+                    type="text"
+                    autocomplete="name"
+                    minlength="3"
+                    placeholder="Ejemplo: Ana Vargas"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="correo"
+                    >Correo electrónico</label
+                  >
+                  <input
+                    class="form-control"
+                    id="correo"
+                    name="correo"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="ejemplo@correo.com"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="telefono">Teléfono</label>
+                  <input
+                    class="form-control"
+                    id="telefono"
+                    name="telefono"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    minlength="8"
+                    maxlength="8"
+                    pattern="[0-9]{8}"
+                    placeholder="Ejemplo: 88888888"
+                    aria-describedby="ayuda-telefono"
+                    required
+                  />
+                  <p id="ayuda-telefono" class="form-text">
+                    Ingrese 8 dígitos, sin espacios ni guiones.
+                  </p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="reserva-seccion">
+              <legend>Datos de la estadía</legend>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label" for="habitacion">Habitación</label>
+                  <select
+                    class="form-select"
+                    id="habitacion"
+                    name="habitacionId"
+                    required
+                  >
+                    <option value="">Seleccione una habitación</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="llegada">Llegada</label>
+                  <input
+                    class="form-control"
+                    id="llegada"
+                    name="llegada"
+                    type="date"
+                    aria-describedby="ayuda-fechas"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="salida">Salida</label>
+                  <input
+                    class="form-control"
+                    id="salida"
+                    name="salida"
+                    type="date"
+                    aria-describedby="ayuda-fechas"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="huespedes">Huéspedes</label>
+                  <input
+                    class="form-control"
+                    id="huespedes"
+                    name="huespedes"
+                    type="number"
+                    min="1"
+                    max="5"
+                    step="1"
+                    value="1"
+                    aria-describedby="ayuda-huespedes"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <p id="ayuda-fechas" class="form-text">
+                    La llegada puede ser desde hoy. La salida debe ser posterior
+                    a la llegada.
+                  </p>
+                  <p id="ayuda-huespedes" class="form-text">
+                    Capacidad máxima: Estándar, 2 personas; Suite Junior, 3;
+                    Familiar, 5.
+                  </p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="reserva-acciones">
+              <p class="reserva-ayuda">
+                Verificaremos la disponibilidad antes de confirmar su reserva.
+              </p>
+              <button class="btn btn-warning reserva-boton" type="submit">
+                Confirmar reserva
+              </button>
+            </div>
+          </form>
+          <div
+            id="mensaje-reserva"
+            class="mt-3"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
         </div>
-        <div class="modal-body">
-          <p>Su reserva se registró correctamente.</p>
-          <dl class="row mb-0">
-            <dt class="col-6">Código</dt><dd class="col-6" id="resumen-codigo"></dd>
-            <dt class="col-6">Estado</dt><dd class="col-6" id="resumen-estado"></dd>
-            <dt class="col-6">Huésped</dt><dd class="col-6" id="resumen-nombre"></dd>
-            <dt class="col-6">Habitación</dt><dd class="col-6" id="resumen-habitacion"></dd>
-            <dt class="col-6">Llegada</dt><dd class="col-6" id="resumen-llegada"></dd>
-            <dt class="col-6">Salida</dt><dd class="col-6" id="resumen-salida"></dd>
-            <dt class="col-6">Huéspedes</dt><dd class="col-6" id="resumen-huespedes"></dd>
-            <dt class="col-6">Precio por noche</dt><dd class="col-6" id="resumen-precio"></dd>
-            <dt class="col-6">Noches</dt><dd class="col-6" id="resumen-noches"></dd>
-            <dt class="col-6">Total estimado</dt><dd class="col-6 fw-bold" id="resumen-total"></dd>
-          </dl>
-          <p class="small text-muted mt-3 mb-0">No incluye impuestos ni servicios adicionales.</p>
-          <p class="text-danger mt-2 mb-0" id="error-descarga" role="alert"></p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-warning" id="descargar-txt">Descargar comprobante</button>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+
+        <aside class="col-lg-4" aria-labelledby="titulo-informacion">
+          <div class="reserva-tarjeta reserva-informacion">
+            <h2 id="titulo-informacion">Informacion de su estadía</h2>
+            <dl class="reserva-horarios">
+              <div>
+                <dt>Check-in</dt>
+                <dd>3:00 p. m.</dd>
+              </div>
+              <div>
+                <dt>Check-out</dt>
+                <dd>11:00 a. m.</dd>
+              </div>
+            </dl>
+            <div class="reserva-nota">
+              <h3>Antes de enviar</h3>
+              <p>
+                Revise las fechas, el correo y la cantidad de huespedes. Al
+                confirmar la reserva, recibirá un código y podrá descargar su
+                comprobante en un archivo de texto.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <div
+      class="modal fade"
+      id="modal-reserva"
+      tabindex="-1"
+      aria-labelledby="titulo-modal-reserva"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="titulo-modal-reserva">
+              ¡Reserva confirmada!
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Su reserva se registró correctamente.</p>
+            <dl class="row mb-0">
+              <dt class="col-6">Código</dt>
+              <dd class="col-6" id="resumen-codigo"></dd>
+              <dt class="col-6">Estado</dt>
+              <dd class="col-6" id="resumen-estado"></dd>
+              <dt class="col-6">Huésped</dt>
+              <dd class="col-6" id="resumen-nombre"></dd>
+              <dt class="col-6">Habitación</dt>
+              <dd class="col-6" id="resumen-habitacion"></dd>
+              <dt class="col-6">Llegada</dt>
+              <dd class="col-6" id="resumen-llegada"></dd>
+              <dt class="col-6">Salida</dt>
+              <dd class="col-6" id="resumen-salida"></dd>
+              <dt class="col-6">Huéspedes</dt>
+              <dd class="col-6" id="resumen-huespedes"></dd>
+              <dt class="col-6">Precio por noche</dt>
+              <dd class="col-6" id="resumen-precio"></dd>
+              <dt class="col-6">Noches</dt>
+              <dd class="col-6" id="resumen-noches"></dd>
+              <dt class="col-6">Total estimado</dt>
+              <dd class="col-6 fw-bold" id="resumen-total"></dd>
+            </dl>
+            <p class="small text-muted mt-3 mb-0">
+              No incluye impuestos ni servicios adicionales.
+            </p>
+            <p
+              class="text-danger mt-2 mb-0"
+              id="error-descarga"
+              role="alert"
+            ></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning" id="descargar-txt">
+              Descargar comprobante
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <footer id="app-footer" class="bg-white border-top mt-5"></footer>
-  <script src="assets/lib/jquery/jquery.min.js"></script>
-  <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/reservas.js"></script>
-</body>
+    <footer id="app-footer" class="bg-white border-top mt-5"></footer>
+    <script src="assets/lib/jquery/jquery.min.js"></script>
+    <script src="assets/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/reservas.js"></script>
+  </body>
 </html>
